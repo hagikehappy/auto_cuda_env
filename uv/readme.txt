@@ -1,0 +1,1 @@
+create `.envrc` at the root of the project

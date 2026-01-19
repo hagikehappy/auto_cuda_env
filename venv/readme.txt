@@ -1,0 +1,1 @@
+set contents in `activate` and `deactivate` in the shell script `${venv}/bin/activate`

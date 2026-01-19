@@ -1,0 +1,22 @@
+# =================================================================
+# [Custom] CUDA Auto-Switch Configuration (set at the end of the shell script `activate`)
+# =================================================================
+
+# 1. set target cuda homd path
+CUSTOM_CUDA_PATH="/usr/local/cuda-12.8"
+
+# 2. backup old env vars
+export _OLD_CUSTOM_CUDA_HOME="${CUDA_HOME:-}"
+export _OLD_CUSTOM_LD_LIBRARY_PATH="${LD_LIBRARY_PATH:-}"
+export _OLD_CUSTOM_PATH="${PATH:-}"
+
+# 3. apply new env vars
+if [ -d "$CUSTOM_CUDA_PATH" ]; then
+    export CUDA_HOME="$CUSTOM_CUDA_PATH"
+    export PATH="$CUSTOM_CUDA_PATH/bin:$PATH"
+    export LD_LIBRARY_PATH="$CUSTOM_CUDA_PATH/lib64:$LD_LIBRARY_PATH"
+    echo "✅ [CUDA Switch] Active: $CUSTOM_CUDA_PATH"
+else
+    echo "⚠️ [CUDA Switch] Warning: Path $CUSTOM_CUDA_PATH not found!"
+fi
+# =================================================================

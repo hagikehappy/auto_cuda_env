@@ -1,0 +1,1 @@
+set directory structures under `${conda_env}`
